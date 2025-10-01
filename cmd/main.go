@@ -48,6 +48,7 @@ func main() {
 	r := routers.InitRouter(db, rdb)
 
 	r.Static("/profile_pictures", "./public/profile_pictures")
+	r.Static("/posts", "./public/posts")
 
 	r.Run(":8080")
 }
