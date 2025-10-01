@@ -1,0 +1,7 @@
+.env
+
+.fresh.yaml
+
+tmp/
+
+public/
