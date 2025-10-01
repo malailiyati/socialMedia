@@ -29,6 +29,7 @@ func InitRouter(db *pgxpool.Pool, rdb *redis.Client) *gin.Engine {
 	// InitPingRouter(router)
 	InitAuthRouter(router, db, rdb)
 	InitProfileRouter(router, db, rdb)
+	InitPostRouter(router, db, rdb)
 	// InitScheduleRouter(router, db)
 	// InitSeatRouter(router, db)
 	// InitUserRouter(router, db, rdb)
