@@ -26,7 +26,9 @@ func NewPostHandler(repo *repositories.PostRepository) *PostHandler {
 // @Produce json
 // @Param text formData string false "Post text"
 // @Param image formData file false "Post image"
-// @Success 201 {object} models.Post
+// @success 200 {object} models.SuccessResponse
+// @failure 400 {object} models.BadRequestError
+// @failure 500 {object} models.InternalServerError
 // @Security JWTtoken
 // @Router /posts [post]
 func (h *PostHandler) CreatePost(c *gin.Context) {
@@ -40,7 +42,7 @@ func (h *PostHandler) CreatePost(c *gin.Context) {
 	file, err := c.FormFile("image")
 	if err == nil {
 		ext := strings.ToLower(filepath.Ext(file.Filename))
-		allowed := map[string]bool{".jpg": true, ".jpeg": true, ".png": true}
+		allowed := map[string]bool{".jpg": true, ".jpeg": true, ".png": true, ".jfif": true}
 		if !allowed[ext] {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid file type"})
 			return
