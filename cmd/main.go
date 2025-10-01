@@ -6,14 +6,15 @@ import (
 	"os"
 
 	_ "github.com/joho/godotenv/autoload"
+	_ "github.com/malailiyati/socialMedia/docs"
 
 	"github.com/malailiyati/socialMedia/internal/configs"
 	"github.com/malailiyati/socialMedia/internal/routers"
 )
 
-// @title 			tickitz
+// @title 			socialMedia
 // @version 		1.0
-// @description 	ticketing
+// @description 	social media
 // @host			localhost:8080
 // @basePath		/
 // @securityDefinitions.apikey 	JWTtoken
