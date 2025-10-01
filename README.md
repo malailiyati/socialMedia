@@ -138,7 +138,3 @@ ERD: [https://dbdiagram.io/d/Social-Media-68dc5662d2b621e422acf6d2]()
 - Email: malailiyati107@gmail.com
 
 ---
-
-# 🔗 Related Project
-
--
