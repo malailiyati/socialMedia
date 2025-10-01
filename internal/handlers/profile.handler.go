@@ -50,7 +50,9 @@ func (h *ProfileHandler) GetProfile(c *gin.Context) {
 // @Param name formData string false "Name"
 // @Param bio formData string false "Bio"
 // @Param avatar formData file false "Profile Picture"
-// @Success 200 {object} models.Profile
+// @success 200 {object} models.SuccessResponse
+// @failure 400 {object} models.BadRequestError
+// @failure 500 {object} models.InternalServerError
 // @Security JWTtoken
 // @Router /profile [patch]
 func (h *ProfileHandler) UpdateProfile(c *gin.Context) {
@@ -75,7 +77,7 @@ func (h *ProfileHandler) UpdateProfile(c *gin.Context) {
 	file, err := c.FormFile("avatar")
 	if err == nil {
 		ext := strings.ToLower(filepath.Ext(file.Filename))
-		allowed := map[string]bool{".jpg": true, ".jpeg": true, ".png": true}
+		allowed := map[string]bool{".jpg": true, ".jpeg": true, ".png": true, ".jfif": true}
 		if !allowed[ext] {
 			c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "Invalid file type"})
 			return
