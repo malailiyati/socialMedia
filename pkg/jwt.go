@@ -10,15 +10,13 @@ import (
 
 // definisikan isi dari jwt
 type Claims struct {
-	UserId int    `json:"id"`
-	Role   string `json:"role"`
+	UserId int `json:"id"`
 	jwt.RegisteredClaims
 }
 
-func NewJWTClaims(userid int, role string) *Claims {
+func NewJWTClaims(userid int) *Claims {
 	return &Claims{
 		UserId: userid,
-		Role:   role,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute * 60)),
 			Issuer:    os.Getenv("JWT_ISSUER"),
